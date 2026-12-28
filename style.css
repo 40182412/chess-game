@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffcf79;--muted:#c1b9da;--line:#494060;--size:min(66vw,75vh,680px)}
+body{margin:0;background:#110f26;color:#fff7ea;font:15px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+main{width:min(calc(var(--size) + 332px),96vw);padding:24px 0}
+header,.row,.player,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:20px}
+h1{margin:0;font: bold clamp(24px,3vw,36px) Georgia;letter-spacing:-1px;text-shadow:0 2px 4px #18122e}
+h1 span{color:var(--gold)}
+.logo{width:44px;height:44px;filter:drop-shadow(0 3px #19142c)}
+button,select{font:inherit;font-weight:600;color:inherit;background:#322b4d;border:1px solid #51486c;padding:11px 14px;border-radius:10px;cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{filter:brightness(1.2)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #ffa946;outline-offset:-3px;z-index:2}
+.primary{background:var(--gold);border-color:#ffdf98;color:#281c30;box-shadow:0 3px #b37946}
+.game{display:grid;grid-template-columns:1fr 308px;gap:24px}
+#board{aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);overflow:hidden;border-radius:10px;box-shadow:0 0 0 5px #241c3b,0 0 0 6px #9680b2,0 16px 36px #0c081999;user-select:none;touch-action:none}
+.square{position:relative;padding:0;border:0;border-radius:0;background:#e4dafa;color:#705690}
+.dark{background:#8569ab;color:#f7ebff}
+.last{background:#f5dc95}.dark.last{background:#cb995e}
+.selected{background:#ffbc57;box-shadow:inset 0 0 0 4px #fff2ba}
+.danger{background:#ef737e}
+.square i,.square b{position:absolute;font:700 clamp(9px,1vw,13px) system-ui;pointer-events:none}
+.square i{left:5%;top:2%}.square b{bottom:1%;right:5%}
+.square svg{position:absolute;inset:7%;width:86%;height:86%;filter:drop-shadow(0 2px 1px #2a1b4150);pointer-events:none}
+.selected svg{transform:translateY(-5%)}
+.target:after{content:"";position:absolute;background:#29194466;border-radius:50%;inset:34%}
+.take:after{inset:3%;background:none;border:5px solid #40215377}
+aside,dialog{background:#1c1831f7;border:1px solid #564768;border-radius:18px;box-shadow:0 16px 48px #09061c77;padding:20px}
+aside{display:flex;flex-direction:column;gap:15px;min-height:0}
+small,h3{font:700 11px system-ui;letter-spacing:1.7px;color:var(--muted);text-transform:uppercase;margin:0}
+#status{font: bold 25px Georgia;margin:5px 0 0;color:var(--gold)}
+.player{justify-content:flex-start;border:1px solid transparent;padding:8px;border-radius:12px}
+.player.active{background:#39304d;border-color:#a68a63}
+.avatar{background:#d5c5ef;border-radius:9px;display:grid;place-items:center;width:42px;height:42px}
+.avatar svg{width:36px}
+.player strong{display:block}
+.player small{letter-spacing:0;text-transform:none;font-size:13px;font-weight:400}
+.active:after{content:'';width:9px;height:9px;background:var(--gold);border-radius:50%;margin-left:auto;box-shadow:0 0 12px #ffb94499}
+.history{flex:1;display:flex;flex-direction:column;min-height:64px;border-block:1px solid var(--line);padding:14px 0;gap:9px}
+#log{height:0;flex:1;overflow:auto;scrollbar-width:thin;font:15px monospace}
+#log div{display:grid;grid-template-columns:20% 40% 40%;padding:6px;border-radius:6px}
+#log div:nth-child(odd){background:#2b2542}
+#log span,#log p{color:var(--muted)}
+#log p{font:14px system-ui;margin:0}
+#log strong{color:var(--gold)}
+nav button{flex:1;font-size:14px;padding:10px 4px}
+#sound{font-size:14px;background:#191531cc}
+dialog{color:inherit;width:min(375px,94vw);padding:26px}
+dialog::backdrop{background:#09071d99;backdrop-filter:blur(5px)}
+h2{margin:0 0 20px;font: bold 29px Georgia}
+label{display:block;margin:15px 0;color:var(--muted)}
+select{display:block;width:100%;margin-top:6px;color:white}
+[hidden]{display:none!important}
+#promote button{width:24%;padding:4px}
+#promote svg{width:100%}
+@media(max-height:680px) and (min-width:801px){:root{--size:max(465px,76vh)}aside{gap:7px;padding:13px}}
+@media(max-width:800px){
+main{width:min(93vw,600px);padding:14px 0}
+.game{display:flex;flex-direction:column;gap:16px}
+aside{display:grid;grid-template-columns:1fr 1fr;padding:12px;gap:8px}
+.head,.history,nav{grid-column:span 2}.head{display:flex;align-items:center;justify-content:space-between}
+#status{font-size:21px;margin:0}.history{grid-row:4;height:120px}
+.player{padding:4px;font-size:13px;gap:6px}.avatar{width:32px;height:36px}.avatar svg{width:30px}
+.logo{width:30px}header{gap:4px;margin-bottom:12px}header button{padding:9px;font-size:13px}.row{gap:5px}#sound{font-size:12px}
+}
