@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knightfall • Chess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+<header><div class="row"><div class="logo"></div><h1>Knight<span>fall</span></h1></div>
+<div class="row"><button id="sound">Sound on</button><button class="primary" id="newGame">＋ New game</button></div></header>
+<div class="game">
+<div id="board" aria-label="Chess board"></div>
+<aside>
+<div class="head"><small id="mode">vs computer</small><div id="status" role="status"></div></div>
+<div class="player" id="topPlayer"></div>
+<section class="history"><h3>Move history</h3><div id="log"></div></section>
+<div class="player" id="bottomPlayer"></div>
+<nav><button id="undo">↶ Undo</button><button id="hint">✧ Hint</button><button id="flip">⇅ Flip</button></nav>
+</aside></div></main>
+<dialog id="settings"><form id="form">
+<h2>New game</h2>
+<label>Opponent<select id="opponent"><option value="1">Computer</option><option value="0">Friend on this device</option></select></label>
+<div id="options"><label>Difficulty<select id="level"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></label>
+<label>Play as<select id="color"><option value="1">White • move first</option><option value="-1">Black</option></select></label></div>
+<div class="row"><button type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="primary">Start game</button></div>
+</form></dialog>
+<dialog id="promotion"><h2>Promote pawn</h2><div id="promote"></div></dialog>
+<dialog id="result"><small>Game over</small><h2 id="winner"></h2><div class="row"><button onclick="$('result').close()">View board</button><button class="primary" onclick="$('result').close();$('newGame').click()">Play again</button></div></dialog>
+<script src="script.js"></script>
+</body>
+</html>
